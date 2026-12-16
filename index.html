@@ -67,8 +67,6 @@ footer{text-align:center;color:var(--mut);font-size:.82rem;margin-top:24px}
   <div id="myscore" class="score"></div>
   <div id="myname" class="msg" style="text-align:center"></div>
   <div id="review" style="margin-top:12px"></div>
-  <button id="del" class="btn" style="background:var(--no)">내 기록 삭제</button>
-  <div class="msg" style="text-align:center">삭제하면 이 브라우저에 저장된 내 기록이 지워지고 처음 화면으로 돌아가요.</div>
 </section>
 
 <footer>골든아워 동아리 제작</footer>
@@ -152,26 +150,10 @@ $("next").onclick=()=>{
   if(idx<QS.length-1){idx++;render()}else{$("next").disabled=true;finish()}
 };
 
-let delArmed=false;
-function resetAll(){
-  try{localStorage.removeItem(mark)}catch(e){}
-  me=null;idx=0;picks=[];delArmed=false;
-  $("del").textContent="내 기록 삭제";
-  $("nick").value="";show("start");
-}
-$("del").onclick=()=>{
-  if(!delArmed){delArmed=true;$("del").textContent="정말 삭제할까요? 한 번 더 누르면 삭제돼요";return}
-  resetAll();$("startMsg").textContent="기록이 삭제됐어요.";
-};
-function boot(){
-  if(location.hash==="#reset"){
-    resetAll();return;
-  }
+(function boot(){
   const saved=ls(mark);
   if(saved){try{const r=JSON.parse(saved);me=r.name;result(r)}catch(e){}}
-}
-window.addEventListener("hashchange",boot);
-boot();
+})();
 </script>
 </body>
 </html>
